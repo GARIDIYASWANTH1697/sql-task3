@@ -1,0 +1,252 @@
+create table studentall(
+                                       -> id int,
+                                       -> name varchar(100),
+                                       -> age int,
+                                       -> marks int,
+                                       -> city varchar(50)
+                                       -> );
+Query OK, 0 rows affected (0.0382 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall;
+Empty set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > desc studentall;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| id    | int          | YES  |     | NULL    |       |
+| name  | varchar(100) | YES  |     | NULL    |       |
+| age   | int          | YES  |     | NULL    |       |
+| marks | int          | YES  |     | NULL    |       |
+| city  | varchar(50)  | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+5 rows in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > insert into studentall values
+                                       -> (1,'ravi',20,85,'Hyderabad'),
+                                       -> (2,'sita',22,90,'Chennai'),
+                                       -> (3,'arjun',21,75,'hyderabad'),
+                                       -> (4,'priya',23,95,'Mumbai'),
+                                       -> (5,'kiran',20,60,'Chennai');
+Query OK, 5 rows affected (0.0236 sec)
+
+Records: 5  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  3 | arjun |  21 |    75 | hyderabad |
+|  4 | priya |  23 |    95 | Mumbai    |
+|  5 | kiran |  20 |    60 | Chennai   |
++----+-------+-----+-------+-----------+
+5 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select name,age from studentall;
++-------+-----+
+| name  | age |
++-------+-----+
+| ravi  |  20 |
+| sita  |  22 |
+| arjun |  21 |
+| priya |  23 |
+| kiran |  20 |
++-------+-----+
+5 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks,city from studentall;
++-------+-----------+
+| marks | city      |
++-------+-----------+
+|    85 | Hyderabad |
+|    90 | Chennai   |
+|    75 | hyderabad |
+|    95 | Mumbai    |
+|    60 | Chennai   |
++-------+-----------+
+5 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  3 | arjun |  21 |    75 | hyderabad |
+|  4 | priya |  23 |    95 | Mumbai    |
+|  5 | kiran |  20 |    60 | Chennai   |
++----+-------+-----+-------+-----------+
+5 rows in set (0.0007 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select city from studentall;
++-----------+
+| city      |
++-----------+
+| Hyderabad |
+| Chennai   |
+| hyderabad |
+| Mumbai    |
+| Chennai   |
++-----------+
+5 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks from studentall;
++-------+
+| marks |
++-------+
+|    85 |
+|    90 |
+|    75 |
+|    95 |
+|    60 |
++-------+
+5 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall WHERE marks>75;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  4 | priya |  23 |    95 | Mumbai    |
++----+-------+-----+-------+-----------+
+3 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall WHERE marks<75;
++----+-------+-----+-------+---------+
+| id | name  | age | marks | city    |
++----+-------+-----+-------+---------+
+|  5 | kiran |  20 |    60 | Chennai |
++----+-------+-----+-------+---------+
+1 row in set (0.0007 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall WHERE marks<=75;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  3 | arjun |  21 |    75 | hyderabad |
+|  5 | kiran |  20 |    60 | Chennai   |
++----+-------+-----+-------+-----------+
+2 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall WHERE marks>=75;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  3 | arjun |  21 |    75 | hyderabad |
+|  4 | priya |  23 |    95 | Mumbai    |
++----+-------+-----+-------+-----------+
+4 rows in set (0.0007 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall WHERE city='Hyderabad';
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  3 | arjun |  21 |    75 | hyderabad |
++----+-------+-----+-------+-----------+
+2 rows in set (0.0007 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  3 | arjun |  21 |    75 | hyderabad |
+|  4 | priya |  23 |    95 | Mumbai    |
+|  5 | kiran |  20 |    60 | Chennai   |
++----+-------+-----+-------+-----------+
+5 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall ORDER BY marks DESC;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  4 | priya |  23 |    95 | Mumbai    |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  3 | arjun |  21 |    75 | hyderabad |
+|  5 | kiran |  20 |    60 | Chennai   |
++----+-------+-----+-------+-----------+
+5 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall ORDER BY marks ACS;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ACS' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall ORDER BY marks ASC;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  5 | kiran |  20 |    60 | Chennai   |
+|  3 | arjun |  21 |    75 | hyderabad |
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  4 | priya |  23 |    95 | Mumbai    |
++----+-------+-----+-------+-----------+
+5 rows in set (0.0007 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks sum(*) from studentall GROUP BY marks;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sum(*) from studentall GROUP BY marks' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks ,count(*)
+                                       -> from studentall
+                                       -> GROUP BY marks;
++-------+----------+
+| marks | count(*) |
++-------+----------+
+|    85 |        1 |
+|    90 |        1 |
+|    75 |        1 |
+|    95 |        1 |
+|    60 |        1 |
++-------+----------+
+5 rows in set (0.0010 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks ,sum(*) from studentall GROUP BY marks;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*) from studentall GROUP BY marks' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks ,sum(marks) from studentall GROUP BY marks;
++-------+------------+
+| marks | sum(marks) |
++-------+------------+
+|    85 |         85 |
+|    90 |         90 |
+|    75 |         75 |
+|    95 |         95 |
+|    60 |         60 |
++-------+------------+
+5 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks ,count(*) from studentall GROUP BY marks;
++-------+----------+
+| marks | count(*) |
++-------+----------+
+|    85 |        1 |
+|    90 |        1 |
+|    75 |        1 |
+|    95 |        1 |
+|    60 |        1 |
++-------+----------+
+5 rows in set (0.0008 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select age ,count(*) from studentall GROUP BY age;
++-----+----------+
+| age | count(*) |
++-----+----------+
+|  20 |        2 |
+|  22 |        1 |
+|  21 |        1 |
+|  23 |        1 |
++-----+----------+
+4 rows in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks,count(*)
+                                       -> from studentall
+                                       -> GROUP BY marks
+                                       -> HAVING count(*)>5;
+Empty set (0.0201 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select marks,count(*) from studentall GROUP BY marks HAVING count(*)>25;
+Empty set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall LIMIT 3;
++----+-------+-----+-------+-----------+
+| id | name  | age | marks | city      |
++----+-------+-----+-------+-----------+
+|  1 | ravi  |  20 |    85 | Hyderabad |
+|  2 | sita  |  22 |    90 | Chennai   |
+|  3 | arjun |  21 |    75 | hyderabad |
++----+-------+-----+-------+-----------+
+3 rows in set (0.0193 sec)
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall SETOFF 3;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '3' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL > select * from studentall LIMIT>3;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '>3' at line 1
+ MySQL  localhost:33060+ ssl  yash  SQL >
+
+
+
+
+
+
+
+
+
